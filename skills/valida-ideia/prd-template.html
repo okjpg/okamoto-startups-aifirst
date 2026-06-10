@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- AGENTE: substitua todos os {{...}}. Nas barras, ajuste width:NN% pro % do componente
+     (nota ÷ peso × 100). Classe de cor da barra: hi (>=70%) · mid (40-69%) · lo (<40%).
+     Semáforo (.conf): hi (score>=85) · med (70-84) · lo (<70). Apague estes comentários. -->
+<title>PRD · {{NOME_DA_STARTUP}} — Validação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d1117;
+    --bg-grad-start: #0D1B2A;
+    --bg-grad-end: #1A2940;
+    --surface: #161b22;
+    --surface-2: #1c2333;
+    --border: #30363d;
+    --accent: #ff751f;
+    --accent-light: #ff9a52;
+    --accent-bg: rgba(255,117,31,0.12);
+    --accent-border: rgba(255,117,31,0.25);
+    --text: #f0f6fc;
+    --text-muted: #b1bac4;
+    --text-dim: #8b949e;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --radius: 16px;
+  }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    -webkit-font-smoothing: antialiased; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  body::before {
+    content: ''; position: fixed; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,117,31,0.12) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+  section { padding: 30px 0; }
+  .section-label { display: block; margin-bottom: 14px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+  h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  p { color: var(--text-muted); }
+  strong { color: var(--text); }
+
+  /* HERO */
+  .hero { padding: 64px 0 40px; background: linear-gradient(170deg, var(--bg) 0%, var(--bg-grad-start) 60%, var(--bg-grad-end) 100%); }
+  .badge { display: inline-block; padding: 5px 14px; background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: 100px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 900; line-height: 1.05; margin-bottom: 14px; letter-spacing: -1.5px; }
+  .hero .pitch { font-size: 17px; color: var(--text-muted); max-width: 600px; margin-bottom: 24px; }
+  .hero .pitch b { color: var(--accent-light); font-weight: 600; }
+  .hero-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .meta-pill { display: flex; align-items: center; gap: 9px; padding: 9px 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+  .meta-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .meta-pill span { font-size: 13px; color: var(--text-muted); }
+  .meta-pill strong { color: var(--text); }
+
+  /* SCORE HERO */
+  .scorecard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 32px; margin-top: -8px; display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; }
+  .score-num { text-align: center; }
+  .score-num .big { font-size: 64px; font-weight: 900; letter-spacing: -2px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score-num .max { font-size: 20px; color: var(--text-dim); font-weight: 700; }
+  .conf { display: inline-flex; align-items: center; gap: 9px; padding: 7px 15px; border-radius: 100px; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .conf .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .conf.hi { background: rgba(63,185,80,0.13); border: 1px solid rgba(63,185,80,0.3); color: var(--green); }
+  .conf.hi .dot { background: var(--green); }
+  .conf.med { background: rgba(210,153,34,0.13); border: 1px solid rgba(210,153,34,0.3); color: var(--yellow); }
+  .conf.med .dot { background: var(--yellow); }
+  .conf.lo { background: rgba(248,81,73,0.13); border: 1px solid rgba(248,81,73,0.3); color: var(--red); }
+  .conf.lo .dot { background: var(--red); }
+  .score-bar-wrap { margin-top: 4px; }
+  .score-bar { height: 12px; background: var(--surface-2); border-radius: 100px; overflow: hidden; border: 1px solid var(--border); }
+  .score-bar .fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
+  .score-desc { font-size: 14px; color: var(--text-muted); margin-top: 12px; }
+
+  /* COMPONENTES */
+  .comp { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; }
+  .comp-row { display: grid; grid-template-columns: 130px 1fr 56px; gap: 16px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(48,54,61,0.5); }
+  .comp-row:last-child { border-bottom: none; }
+  .comp-row .name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .comp-row .bar { height: 9px; background: var(--surface-2); border-radius: 100px; overflow: hidden; }
+  .comp-row .bar .fill { height: 100%; border-radius: 100px; }
+  .comp-row .fill.hi { background: var(--green); }
+  .comp-row .fill.mid { background: var(--accent); }
+  .comp-row .fill.lo { background: var(--red); }
+  .comp-row .val { font-size: 13px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+
+  /* CARDS */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 26px; }
+  .card + .card { margin-top: 14px; }
+  .card.accent { border-left: 3px solid var(--accent); }
+  .card p { font-size: 14px; }
+  .card ul { list-style: none; padding: 0; margin-top: 4px; }
+  .card li { padding: 8px 0 8px 22px; position: relative; font-size: 14px; color: var(--text-muted); }
+  .card li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .card li b { color: var(--text); }
+
+  /* CONTA R$10k */
+  .conta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; margin: 6px 0 14px; }
+  .conta .x { color: var(--accent); }
+  .conta .eq { color: var(--text-dim); }
+  .conta .res { color: var(--accent-light); }
+  .traction { display: flex; gap: 12px; flex-wrap: wrap; }
+  .tpill { padding: 10px 16px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; font-size: 13px; }
+  .tpill b { font-size: 18px; color: var(--text); display: block; }
+
+  /* NEXT */
+  .next { background: linear-gradient(120deg, var(--accent-bg), rgba(255,117,31,0.04)); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: 26px 28px; }
+  .next .lbl { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); }
+  .next p { font-size: 18px; font-weight: 700; color: var(--text); margin-top: 8px; line-height: 1.4; }
+
+  /* COMPONENTE DETALHADO */
+  .cdetail { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 26px; }
+  .cdetail + .cdetail { margin-top: 12px; }
+  .cdetail.weak { border-left: 3px solid var(--yellow); }
+  .cdetail .ch { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .cdetail .ch .cn { font-size: 16px; font-weight: 800; }
+  .cdetail .ch .cs { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cdetail .line { font-size: 14px; margin: 6px 0; color: var(--text-muted); }
+  .cdetail .line b { color: var(--text); font-weight: 600; }
+  .cdetail .ref { margin-top: 11px; font-size: 13px; color: var(--text-dim); }
+  .cdetail .ref a { color: var(--accent); text-decoration: none; }
+  .cdetail .ref a:hover { text-decoration: underline; }
+
+  /* VIDEOS */
+  .videos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .vcard { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .vcard:hover { border-color: var(--accent-border); transform: translateY(-2px); }
+  .vcard .play { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 9px; }
+  .vcard .vt { font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.35; }
+  .vcard .vhost { font-size: 12px; color: var(--text-dim); margin-top: 7px; }
+  @media (max-width: 680px){ .videos-grid { grid-template-columns: 1fr; } }
+
+  footer { padding: 30px 0 50px; margin-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  footer p { font-size: 12px; color: var(--text-dim); }
+  footer .brand { font-weight: 800; color: var(--accent); letter-spacing: -0.3px; }
+
+  @media (max-width: 680px) {
+    .scorecard { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+    .comp-row { grid-template-columns: 96px 1fr 50px; gap: 10px; }
+    .comp-row .name { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">PRD · Bloco de Validação</span>
+    <h1>{{NOME_DA_STARTUP}}</h1>
+    <p class="pitch">Eu resolvo o <b>{{PROBLEMA}}</b> para <b>{{ICP_QUE_PAGA}}</b>.</p>
+    <div class="hero-meta">
+      <div class="meta-pill"><span class="dot"></span><span><strong>{{NOME}}</strong> · {{CIDADE_UF}}</span></div>
+      <div class="meta-pill"><span class="dot"></span><span>Estágio: <strong>{{ESTAGIO}}</strong></span></div>
+      <div class="meta-pill"><span class="dot"></span><span><strong>{{SITE_OU_"sem site ainda"}}</strong></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- SCORE: .big = nota · .conf hi/med/lo + label · .fill width = score% -->
+  <div class="scorecard">
+    <div class="score-num">
+      <span class="big">{{SCORE}}</span><span class="max">/100</span>
+    </div>
+    <div>
+      <span class="conf med"><span class="dot"></span>Confiança {{ALTA/MÉDIA/POUCA}} pra avançar</span>
+      <div class="score-bar-wrap">
+        <div class="score-bar"><div class="fill" style="width:{{SCORE}}%"></div></div>
+      </div>
+      <p class="score-desc">{{1-2 linhas: onde está forte, onde está o buraco}}</p>
+    </div>
+  </div>
+
+  <!-- RESUMO: ajuste cada width:% (nota÷peso×100) e a classe hi/mid/lo -->
+  <section>
+    <span class="section-label">Os 6 componentes</span>
+    <div class="comp">
+      <div class="comp-row"><span class="name">Proposta de Valor</span><div class="bar"><div class="fill hi" style="width:{{P%}}%"></div></div><span class="val">{{_}}/20</span></div>
+      <div class="comp-row"><span class="name">ICP</span><div class="bar"><div class="fill hi" style="width:{{P%}}%"></div></div><span class="val">{{_}}/20</span></div>
+      <div class="comp-row"><span class="name">Canais</span><div class="bar"><div class="fill hi" style="width:{{P%}}%"></div></div><span class="val">{{_}}/15</span></div>
+      <div class="comp-row"><span class="name">Modelo</span><div class="bar"><div class="fill mid" style="width:{{P%}}%"></div></div><span class="val">{{_}}/15</span></div>
+      <div class="comp-row"><span class="name">Mercado / Benchmarks</span><div class="bar"><div class="fill mid" style="width:{{P%}}%"></div></div><span class="val">{{_}}/10</span></div>
+      <div class="comp-row"><span class="name">Tração / R$ 10k MRR</span><div class="bar"><div class="fill lo" style="width:{{P%}}%"></div></div><span class="val">{{_}}/20</span></div>
+    </div>
+  </section>
+
+  <!-- DETALHE: marque o componente mais fraco com class="cdetail weak" -->
+  <section>
+    <span class="section-label">Componente a componente</span>
+
+    <div class="cdetail">
+      <div class="ch"><span class="cn">Proposta de Valor</span><span class="cs">{{_}}/20 · {{forte/a refinar}}</span></div>
+      <p class="line"><b>O que é:</b> a dor que você resolve e por que importa mais que o jeito atual do cliente.</p>
+      <p class="line"><b>Teu caso:</b> {{...}}</p>
+      <p class="line"><b>Próximo passo:</b> {{...}}</p>
+      <p class="ref">▸ Aprofunde: <a href="{{URL}}">{{título do vídeo}}</a> · repo: 01-validar/4-pilares</p>
+    </div>
+
+    <div class="cdetail">
+      <div class="ch"><span class="cn">ICP</span><span class="cs">{{_}}/20 · {{...}}</span></div>
+      <p class="line"><b>O que é:</b> pra quem exatamente você constrói — quanto mais nichado, mais fácil vender.</p>
+      <p class="line"><b>Teu caso:</b> {{...}}</p>
+      <p class="line"><b>Próximo passo:</b> {{...}}</p>
+      <p class="ref">▸ Aprofunde: <a href="{{URL}}">{{título}}</a> · repo: 01-validar/4-pilares</p>
+    </div>
+
+    <div class="cdetail">
+      <div class="ch"><span class="cn">Canais</span><span class="cs">{{_}}/15 · {{...}}</span></div>
+      <p class="line"><b>O que é:</b> por onde você chega no ICP — e se já tem acesso hoje.</p>
+      <p class="line"><b>Teu caso:</b> {{...}}</p>
+      <p class="line"><b>Próximo passo:</b> {{...}}</p>
+      <p class="ref">▸ Aprofunde: <a href="{{URL}}">{{título}}</a> · repo: 03-gtm/0-a-100</p>
+    </div>
+
+    <div class="cdetail">
+      <div class="ch"><span class="cn">Modelo</span><span class="cs">{{_}}/15 · {{...}}</span></div>
+      <p class="line"><b>O que é:</b> como você ganha dinheiro e por que o cliente paga (a métrica de valor).</p>
+      <p class="line"><b>Teu caso:</b> {{...}}</p>
+      <p class="line"><b>Próximo passo:</b> {{...}}</p>
+      <p class="ref">▸ Aprofunde: <a href="{{URL}}">{{título}}</a> · repo: 02-construir/mvp-e-modelagem</p>
+    </div>
+
+    <div class="cdetail">
+      <div class="ch"><span class="cn">Concorrência / Benchmarks</span><span class="cs">{{_}}/10 · {{...}}</span></div>
+      <p class="line"><b>A régua:</b> {{players + preço de mercado}}</p>
+      <p class="line"><b>O gap que é teu:</b> {{...}}</p>
+      <p class="line"><b>Próximo passo:</b> {{...}}</p>
+      <p class="ref">▸ Aprofunde: <a href="{{URL}}">{{título}}</a></p>
+    </div>
+
+    <div class="cdetail weak">
+      <div class="ch"><span class="cn">Tração / Caminho R$ 10k MRR</span><span class="cs">{{_}}/20 · {{teu buraco}}</span></div>
+      <div class="conta">
+        <span>R$ {{PREÇO}}</span><span class="x">×</span><span>{{N}} clientes</span><span class="eq">=</span><span class="res">R$ 10k MRR</span>
+      </div>
+      <div class="traction">
+        <div class="tpill">Pagantes hoje<b>{{N}}</b></div>
+        <div class="tpill">"Eu pagaria"<b>{{N}}</b></div>
+        <div class="tpill">Pré-venda<b>{{N}}</b></div>
+      </div>
+      <p class="line" style="margin-top:14px"><b>Teu caso:</b> {{...}}</p>
+      <p class="line"><b>Próximo passo:</b> {{...}}</p>
+      <p class="ref">▸ Aprofunde: <a href="{{URL}}">{{título}}</a></p>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Lacunas a fechar</span>
+    <div class="card">
+      <ul>
+        <li><b>{{componente}}:</b> {{o que falta + como fechar}}</li>
+        <li><b>{{componente}}:</b> {{...}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Pra refletir</span>
+    <div class="card">
+      <ul>
+        <li>{{provocação + porquê}} <i>(ref: {{material do repo}})</i></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <span class="section-label">Plano de validação</span>
+    <div class="card">
+      <h3>Entrevistas</h3>
+      <p>{{meta de N pessoas do ICP, próximos 7 dias. Pergunta sobre comportamento passado, não futuro hipotético.}}</p>
+    </div>
+    <div class="card">
+      <h3>Fake Door</h3>
+      <p><strong>Headline:</strong> "{{a promessa em 1 linha}}" · <strong>3 dores</strong> na LP · distribui em {{canal}} · <strong>meta &gt; 10%</strong> de quem vê entra na waitlist.</p>
+    </div>
+  </section>
+
+  <div class="next">
+    <span class="lbl">Próximo passo · essa semana</span>
+    <p>{{1 ação concreta e única}}</p>
+  </div>
+
+  <section>
+    <span class="section-label">Aprofunde nesta jornada</span>
+    <div class="videos-grid">
+      <!-- AGENTE: use só URLs reais de referencias/materiais-e-videos.md. Não invente link. -->
+      <a class="vcard" href="{{URL}}" target="_blank" rel="noopener">
+        <span class="play">▶ Vídeo · {{tema}}</span>
+        <div class="vt">{{título do vídeo}}</div>
+        <div class="vhost">youtube.com/@obrunookamoto</div>
+      </a>
+      <a class="vcard" href="{{URL}}" target="_blank" rel="noopener">
+        <span class="play">▶ Vídeo · {{tema}}</span>
+        <div class="vt">{{título do vídeo}}</div>
+        <div class="vhost">youtube.com/@obrunookamoto</div>
+      </a>
+      <a class="vcard" href="{{URL}}" target="_blank" rel="noopener">
+        <span class="play">▶ Vídeo · {{tema}}</span>
+        <div class="vt">{{título do vídeo}}</div>
+        <div class="vhost">youtube.com/@obrunookamoto</div>
+      </a>
+      <a class="vcard" href="{{URL}}" target="_blank" rel="noopener">
+        <span class="play">▶ Vídeo · {{tema}}</span>
+        <div class="vt">{{título do vídeo}}</div>
+        <div class="vhost">youtube.com/@obrunookamoto</div>
+      </a>
+    </div>
+    <p style="font-size:13px;color:var(--text-dim);margin-top:14px">Materiais do repo + estes vídeos vivem em <strong>referencias/materiais-e-videos.md</strong>.</p>
+  </section>
+
+  <footer>
+    <p class="brand">Okamoto · Startup Go-to-Market AI</p>
+    <p>Diagnóstico gerado pela skill valida-ideia · método de Bruno Okamoto</p>
+  </footer>
+
+</div>
+</body>
+</html>

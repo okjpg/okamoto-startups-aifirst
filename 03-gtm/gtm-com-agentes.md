@@ -1,0 +1,28 @@
+# GTM com agentes e IA (o jogo automatizado)
+
+A virada: **humanos coordenam agentes, agentes fazem o operacional.** Estas são as 5 frentes de GTM que mais dão retorno quando automatizadas — com os agentes reais da Pixel como exemplo.
+
+## 1. Teste A/B de landing page em tempo real
+Agente lê o Google Analytics → extrai lições aprendidas → propõe e roda novos testes. Loop contínuo. (OpenClaw/Hermes + GA + Vercel/Webflow/WordPress)
+
+## 2. Ads automatizados — caso Léo/Da Vinci
+O agente puxa dados da Meta, vê a performance de cada criativo, gera relatório 3x/dia (landing + Meta Ads), mostra ROAS e decide **monitorar / manter / escalar**. Cruza com lições aprendidas, propõe leva de testes e gera **~95 criativos/semana**. O gestor de tráfego é a **única etapa humana** (sobe na mão).
+
+## 3. SEO automatizado
+DataForSEO (barato, feito pra agentes) faz pesquisa de cauda longa todo dia → skills de SEO transformam em artigos no blog. Médio prazo.
+
+## 4. Conteúdo — caso Dexter
+O agente puxa notícias/trends (Twitter, Reddit), segue 25+ creators, ranqueia pautas, cria carrosséis e posta automático. O Instagram da Pixel é 100% IA. (Buffer / Postiz + Apify) · case Larry/Oliver (7M views → virou produto pago).
+
+## 5. Prospecção (B2B)
+Agentes de cold mail e LinkedIn (conexão, mensagem, cadência). Case Vencify — empacotou isso como SaaS.
+
+---
+
+**Por onde começar:** não automatize tudo de uma vez. Coloque um agente pra ler o Google Analytics, outro pra pegar lições aprendidas. Bloquinho por bloquinho.
+
+→ Pergunta pro **Indie**: "que parte do meu GTM eu automatizo primeiro?" / "como monto um agente de ads tipo o Léo?"
+
+Ferramentas: [`../referencias/ferramentas.md`](../referencias/ferramentas.md)
+
+<!-- TODO: prints dos relatórios do Léo + link do vídeo base -->
