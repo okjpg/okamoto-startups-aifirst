@@ -14,9 +14,9 @@ Uma landing page que **parece** que o produto existe, mas é teste de interesse.
 
 ## Como montar (mão na massa com IA)
 
-- Pega uma LP que você gosta e **joga na IA** pra adaptar pro seu caso
-- Use as skills/ferramentas de front-end em [`../skills/`](../skills/) e [`../referencias/ferramentas.md`](../referencias/ferramentas.md)
-- Ferramentas: Lovable, Replit, Claude, Carrd, Framer
+1. **Ache as 3 dores reais — não chute.** Use a skill [`entrevista-cliente`](../skills/entrevista-cliente/) pra conversar com 10–15 pessoas do seu ICP e descobrir, nas palavras delas, o que mais dói. Essas frases viram as 3 dores da sua Fake Door (copy que usa a frase real do cliente converte muito mais).
+2. **Monte a copy com IA.** A skill [`copywriting`](../skills/copywriting/) escreve headline, as 3 dores, o CTA e a estrutura inteira da página pro seu caso.
+3. **Bota no ar.** Pega uma LP que você gosta e joga na IA pra adaptar; publica numa ferramenta no-code. Ferramentas: Lovable, Replit, Claude, Carrd, Framer (ver [`../referencias/ferramentas.md`](../referencias/ferramentas.md)).
 
 ## Testar com tráfego
 
@@ -31,6 +31,17 @@ Uma landing page que **parece** que o produto existe, mas é teste de interesse.
 | > 10% | Sinal forte — comece a construir, mantenha a waitlist quente |
 | 5–10% | Refine a mensagem |
 | < 5% | A dor não dói o suficiente — mais entrevistas ou pivote |
+
+## Exemplo — a Fake Door do AgendaZap
+
+A Camila (agendamento + lembrete no WhatsApp pra salões) montou a dela com as dores que **ouviu nas entrevistas** — não com o que ela achava:
+
+- **Headline:** "Sua agenda cheia, sem cliente furando horário"
+- **As 3 dores:** (1) cliente marca e não aparece — o horário morto não volta; (2) você perde a noite confirmando um por um no zap; (3) agenda no caderno vira bagunça
+- **Como funciona:** 1. cadastra seus horários · 2. cliente marca sozinho pelo link · 3. o lembrete automático confirma no WhatsApp
+- **CTA:** "Entrar na lista de espera" (+ nome, WhatsApp, "quantos profissionais no seu salão?")
+- **Tráfego:** ~R$100 em Meta Ads pra donas de salão da cidade + posts nos grupos de Facebook do nicho
+- **Meta:** >10% de quem vê entra na lista → sinal de que vale construir
 
 ## Depois da validação
 
